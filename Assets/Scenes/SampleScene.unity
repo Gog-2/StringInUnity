@@ -883,6 +883,9 @@ MonoBehaviour:
     - m_Text: My
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Junior encryptor
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2156,10 +2159,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caf360c3e34a2be48a7d9abdfe929ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Encrypt: {fileID: 1538700526}
-  Decrypt: {fileID: 1241877813}
-  StatusDecript: {fileID: 1872295337}
-  TypeEncrypt: {fileID: 318066381}
+  _Encrypt: {fileID: 1538700526}
+  _Decrypt: {fileID: 1241877813}
+  _StatusDecript: {fileID: 1872295337}
+  _TypeEncrypt: {fileID: 318066381}
 --- !u!1 &935987380
 GameObject:
   m_ObjectHideFlags: 0

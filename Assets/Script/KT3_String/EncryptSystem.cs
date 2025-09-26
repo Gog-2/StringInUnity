@@ -6,61 +6,68 @@ using System.Numerics;
 
 public class EncryptSystem : MonoBehaviour
 {
-[SerializeField] private TMP_InputField Encrypt,Decrypt;
-[SerializeField] private TMP_Dropdown StatusDecript,TypeEncrypt;
+[SerializeField] private TMP_InputField _Encrypt,_Decrypt;
+[SerializeField] private TMP_Dropdown _StatusDecript,_TypeEncrypt;
 private Byte[] b;
 private BigInteger Temp;
 private String _Text;
 public void UseButton()
 {
-if(StatusDecript.value == 0)
+if(_StatusDecript.value == 0)
 {
 MakeEncrypt();
 }
 else
-MakeDeEncrypt();
+MakeDecrypt();
 }
 private void MakeEncrypt()
 {
-switch(TypeEncrypt.value)
+switch(_TypeEncrypt.value)
 {
     case 0:
-        Encrypt.text = Decrypt.text.Replace("l","h");
+        _Encrypt.text = _Decrypt.text.Replace("u","*");
         break;
     case 1:
-        Encrypt.text = Decrypt.text.Replace("l","l//");
+        _Encrypt.text = _Decrypt.text.Replace("l","l//");
         break;
     case 2:
-        Encrypt.text = Decrypt.text + "######";
+        _Encrypt.text = _Decrypt.text + "######";
         break;
     case 3:
-    b = Encoding.Unicode.GetBytes(Decrypt.text);
+    b = Encoding.Unicode.GetBytes(_Decrypt.text);
     Temp = new BigInteger(b);
     Temp *= 2;
     _Text = Convert.ToString(Temp);
-    Encrypt.text = _Text.Replace("3","3!").Replace("0","0O").Replace("1","!").Replace("2","2#");
+    _Encrypt.text = _Text.Replace("3","3!").Replace("0","0O").Replace("1","!").Replace("2","2#");
         break;
+    case 4:
+    _Encrypt.text = _Decrypt.text.Replace("u","*").Replace("\n", ">") + "zzz";
+        break;
+
 }
 }
-private void MakeDeEncrypt()
+private void MakeDecrypt()
 {
-    switch(TypeEncrypt.value)
+    switch(_TypeEncrypt.value)
 {
     case 0:
-        Decrypt.text = Encrypt.text.Replace("h","l");
+        _Decrypt.text = _Encrypt.text.Replace("*","u");
         break;
     case 1:
-        Decrypt.text = Encrypt.text.Replace("//","");
+        _Decrypt.text = _Encrypt.text.Replace("//","");
         break;
     case 2:
-        Decrypt.text = Encrypt.text.TrimEnd('#');
+        _Decrypt.text = _Encrypt.text.TrimEnd('#');
         break;
     case 3:
     _Text.Replace("3!","3").Replace("!","1").Replace("2#","2").Replace("0O","0");
     Temp = BigInteger.Parse(_Text) / 2;
     b = Temp.ToByteArray();
-    Decrypt.text = Convert.ToString(Encoding.UTF8.GetString(b));
+    _Decrypt.text = Convert.ToString(Encoding.UTF8.GetString(b));
         break;
+    case 4:
+    _Decrypt.text = _Encrypt.text.Replace("*","u").Replace("$","").Replace(">", "\n").TrimEnd('z');
+    break;
 }
 }
 }
